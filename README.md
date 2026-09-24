@@ -1,0 +1,3 @@
+# Datathon
+
+This project is a data-science/datathon workspace scaffold for taking a dataset from raw ingestion through cleaning, experiment tracking, and reporting. The top-level layout separates concerns: `data/` holds the pipeline stages (`raw/` for source data, `clean/` for processed data, and `splits/` for train/validation/test partitions), `notebooks/` is for exploratory analysis and prototyping, `src/` is for reusable production code, and `reports/` collects written findings and results. `experiments.csv` serves as the experiment log for recording model runs and outcomes, while `PROJECT_STATE.md` tracks the current status of the project.

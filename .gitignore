@@ -1,1 +1,13 @@
 data/
+
+# secrets
+.env
+.env.*
+*.key
+*.pem
+
+# python / notebooks
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
