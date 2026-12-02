@@ -25,12 +25,14 @@
 <p>We didn't just build one model — we built <strong>multiple models</strong> and combined their answers together (like asking 4 friends what they think, then voting). This usually works better than one person deciding alone.</p>
 <hr>
 <h3>How Well Does It Work?</h3>
-<p>On test posts: <strong>60.5% correct</strong> (if you guessed randomly, you'd get ~33%, since there are 3 options).</p>
-<p>Breaking it down:</p>
+<p>Our score is <strong>macro F1 = 0.605</strong>. It runs from 0 to 1, where 1.0 would be perfect. We measured it with honest cross-validation: all 47,817 labelled posts get scored by models that never saw them during training (Step 2 explains how, Step 7 explains macro F1). On Kaggle's public leaderboard, which scores posts the models never saw, the same submission got <strong>0.607</strong>.</p>
+<p><strong>Careful:</strong> 0.605 is <em>not</em> &quot;60.5% of posts correct&quot;. If you simply count posts, the model labels about <strong>63%</strong> of them correctly. Macro F1 comes out lower because it counts the small, hard Neutral class as much as the big Explicit class.</p>
+<p>For comparison, picking one of the 3 labels at random would score only about <strong>0.31</strong> macro F1 (it would get 1 post in 3 right, which is 33%).</p>
+<p>Breaking it down (F1 for each class, also on a 0 to 1 scale):</p>
 <ul>
-<li><strong>Explicit hate:</strong> 70% correct ✓ (we're really good at this)</li>
-<li><strong>Subtle hate:</strong> 57% correct (harder — requires reading between the lines)</li>
-<li><strong>Neutral:</strong> 54% correct (trickiest — easy to mistake for subtle hate)</li>
+<li><strong>Explicit hate:</strong> F1 0.70 ✓ (we're really good at this)</li>
+<li><strong>Subtle hate:</strong> F1 0.57 (harder — requires reading between the lines)</li>
+<li><strong>Neutral:</strong> F1 0.54 (trickiest — easy to mistake for subtle hate)</li>
 </ul>
 <hr>
 <h2><strong>PART 2: HOW WE DID IT (Step-by-Step)</strong></h2>
@@ -82,7 +84,7 @@ Converted: [hate: 2.5, this: 0.1, group: 1.2, ...]
 Formula: 2.5 × weight_hate + 0.1 × weight_this + ...
 Output: &#34;Explicit hate&#34; (class 0)
 </code></pre>
-<p><strong>Score on test:</strong> 53% correct</p>
+<p><strong>Score (honest CV):</strong> macro F1 0.53</p>
 <p><strong>Why include it?</strong> It's fast, uses less memory, and sometimes catches patterns the fancy models miss.</p>
 <hr>
 <h4><strong>Models 2, 3, 4: Transformer Models (MuRIL, XLM-R, Twitter-XLM-R)</strong></h4>
@@ -104,24 +106,24 @@ Output: &#34;Explicit hate&#34; (class 0)
 <tr>
 <th>Model</th>
 <th>Why We Chose It</th>
-<th>Score</th>
+<th>Macro F1 (honest CV)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>MuRIL</strong> (Google)</td>
 <td>Trained on Bengali + English. Perfect for our mixed-language posts.</td>
-<td>59%</td>
+<td>0.59</td>
 </tr>
 <tr>
 <td><strong>XLM-R</strong> (Facebook)</td>
 <td>Trained on 100+ languages. Super flexible.</td>
-<td>58%</td>
+<td>0.58</td>
 </tr>
 <tr>
 <td><strong>Twitter-XLM-R</strong> (Cardiff)</td>
 <td>Trained on Twitter hate speech. Direct match to our problem!</td>
-<td>58%</td>
+<td>0.58</td>
 </tr>
 </tbody>
 </table>
@@ -216,22 +218,24 @@ Final: [0.74, 0.20, 0.06] → **Predict: Explicit (class 0)**
 <li><strong>F1:</strong> The balance between precision and recall (the average, kind of)</li>
 </ul>
 <p><strong>Macro F1:</strong> Average F1 across all 3 classes (treat each class equally, even though they're different sizes)</p>
-<p><strong>Our final scores:</strong></p>
+<p><strong>Our final scores</strong> (honest cross-validation, each on a 0 to 1 scale):</p>
 <ul>
-<li>Explicit: 70% (we're really good at this — most confident)</li>
-<li>Subtle: 57% (harder — close to neutral sometimes)</li>
-<li>Neutral: 54% (hardest — often looks like subtle hate)</li>
-<li><strong>Macro F1: 60.5%</strong></li>
+<li>Explicit: F1 0.70 (we're really good at this — most confident)</li>
+<li>Subtle: F1 0.57 (harder — close to neutral sometimes)</li>
+<li>Neutral: F1 0.54 (hardest — often looks like subtle hate)</li>
+<li><strong>Macro F1: 0.605</strong> (the average of the three: (0.704 + 0.569 + 0.542) ÷ 3)</li>
 </ul>
+<p>These are F1 scores, not &quot;percent of posts correct&quot;. If you simply count posts, about 63% are labelled correctly. That measure is called <strong>accuracy</strong>.</p>
 <hr>
 <h2><strong>PART 3: WHY DID WE MAKE THESE CHOICES?</strong></h2>
 <h3>Why 4 Models, Not 1?</h3>
-<p><strong>Analogy:</strong> Asking one expert vs. a panel of experts.</p>
-<p>One expert (TF-IDF): 53% right
-Two experts (+ MuRIL): 59% right
-Three experts (+ XLM-R): 60% right
-Four experts (+ Twitter): 60.5% right</p>
-<p><strong>More experts = fewer mistakes</strong>, but only up to a point. After 4, we got worse, not better (showed we were just overfitting).</p>
+<p><strong>Analogy:</strong> Asking one expert vs. a panel of experts. (Scores are macro F1 from honest cross-validation.)</p>
+<ul>
+<li>One expert (TF-IDF alone): 0.53</li>
+<li>Best single transformer (MuRIL): 0.59</li>
+<li>The panel of all four, combined by the stacker: 0.605</li>
+</ul>
+<p><strong>More experts = fewer mistakes</strong>, but only up to a point. A bigger panel of 7 models scored slightly lower in honest cross-validation (0.601 vs 0.605). On the public leaderboard it scored a little higher (0.612 vs 0.607), so we kept both as our two final submissions.</p>
 <hr>
 <h3>Why These 3 Transformers?</h3>
 <ul>
@@ -250,17 +254,17 @@ Four experts (+ Twitter): 60.5% right</p>
 </ul>
 <hr>
 <h2><strong>PART 4: COMMON QUESTIONS YOU'LL GET</strong></h2>
-<h3>Q1: &quot;Why only 60.5%? That seems low.&quot;</h3>
+<h3>Q1: &quot;Why only 0.605? That seems low.&quot;</h3>
 <p><strong>Answer:</strong></p>
 <ul>
-<li>Baseline (random guessing): 33% (pick 1 of 3)</li>
-<li>Our model: 60.5%</li>
-<li><strong>We're 27 points better than random!</strong></li>
+<li>Baseline (random guessing): macro F1 of about 0.31 (pick 1 of 3 labels at random)</li>
+<li>Our model: macro F1 of 0.605 (about 63% of posts labelled correctly)</li>
+<li><strong>We score roughly double what random guessing does!</strong></li>
 <li>Human agreement on this task: ~75-80% (even people disagree on subtle vs. neutral)</li>
 <li><strong>Our model is close to human level on hard cases.</strong></li>
 </ul>
 <hr>
-<h3>Q2: &quot;Why is Explicit easier (70%) than Subtle (57%)?&quot;</h3>
+<h3>Q2: &quot;Why is Explicit easier (F1 0.70) than Subtle (F1 0.57)?&quot;</h3>
 <p><strong>Answer:</strong>
 Explicit hate is obvious: &quot;I hate [group]&quot; — clear words.
 Subtle hate is vague: &quot;People from [group] are lazy&quot; — requires reading between lines.
@@ -308,9 +312,14 @@ Good question! We did BOTH.</p>
 </thead>
 <tbody>
 <tr>
+<td><strong>Accuracy</strong></td>
+<td>The share of posts labelled correctly.</td>
+<td>About 63 out of every 100 posts for us. Not the same as macro F1 (0.605), which weighs the 3 classes equally.</td>
+</tr>
+<tr>
 <td><strong>Baseline</strong></td>
 <td>A simple model we beat. Proves we did well.</td>
-<td>If random guessing = 33%, and we get 60%, we beat baseline by 27 points.</td>
+<td>Random guessing scores about 0.31 macro F1 and we get 0.605, so we beat the baseline by about 0.29.</td>
 </tr>
 <tr>
 <td><strong>Batch</strong></td>
@@ -350,7 +359,7 @@ Good question! We did BOTH.</p>
 <tr>
 <td><strong>F1 Score</strong></td>
 <td>Balance between catching real cases and not crying wolf.</td>
-<td>70% F1 = pretty good but not perfect.</td>
+<td>F1 of 0.70 (on a 0 to 1 scale) = pretty good but not perfect.</td>
 </tr>
 <tr>
 <td><strong>Feature</strong></td>
@@ -446,7 +455,7 @@ Good question! We did BOTH.</p>
 <p><strong>(Ensemble — 2 min)</strong> &quot;We don't trust one model. We let all 4 vote on each post. MuRIL's vote counts 39% on Bengali, 31% on English — because it's best at those.&quot;</p>
 </li>
 <li>
-<p><strong>(Results — 2 min)</strong> &quot;We got 60.5% correct. That's 27 points better than random guessing. Explicit is 70% (easy), Subtle is 57% (hard), Neutral is 54% (hardest).&quot;</p>
+<p><strong>(Results — 2 min)</strong> &quot;Our score is macro F1 0.605 on a 0 to 1 scale. Random guessing scores about 0.31, so we're roughly double. Per class: Explicit 0.70 (easy), Subtle 0.57 (hard), Neutral 0.54 (hardest). Counting posts directly, about 63% are labelled correctly.&quot;</p>
 </li>
 <li>
 <p><strong>(Why This Works — 2 min)</strong> &quot;Ensemble is better than one model because: different models catch different errors. Fine-tuning specific to our problem helps. 5-fold validation is honest.&quot;</p>
@@ -459,7 +468,7 @@ Good question! We did BOTH.</p>
 <hr>
 <h2><strong>PART 7: CHEAT SHEET FOR ANSWERS</strong></h2>
 <p><strong>When someone asks:</strong> → <strong>Say this:</strong></p>
-<p>&quot;Why 60%?&quot; → &quot;We're 27 points better than random. Humans only agree ~75%. We're close to human level.&quot;</p>
+<p>&quot;Why only 0.6?&quot; → &quot;That's macro F1 on a 0 to 1 scale, not percent correct. Random guessing scores about 0.31, so we're roughly double. Humans only agree ~75%. We're close to human level.&quot;</p>
 <p>&quot;Why not 90%?&quot; → &quot;Subtle and Neutral are too similar. Even experts disagree.&quot;</p>
 <p>&quot;Why 4 models?&quot; → &quot;Each model sees differently. Together they catch more errors than one.&quot;</p>
 <p>&quot;Why MuRIL heaviest?&quot; → &quot;We tested each model alone. MuRIL was best on Bengali, so it gets highest weight.&quot;</p>
@@ -467,7 +476,7 @@ Good question! We did BOTH.</p>
 <p>&quot;Why 5 folds?&quot; → &quot;Tests on ALL data fairly. One fold would test on only 20%, less reliable.&quot;</p>
 <p>&quot;Why fine-tune?&quot; → &quot;Model already knows language. We teach it 'what hate looks like in THIS problem'.&quot;</p>
 <p>&quot;How different are the models?&quot; → &quot;TF-IDF sees words. MuRIL sees Bengali. XLM-R sees 100 languages. Twitter sees hate patterns. All different.&quot;</p>
-<p>&quot;What was hardest?&quot; → &quot;Separating Subtle from Neutral. Both avoid obvious hate words. We get 57% and 54% — still confusing them.&quot;</p>
+<p>&quot;What was hardest?&quot; → &quot;Separating Subtle from Neutral. Both avoid obvious hate words. We get F1 of 0.57 and 0.54 — still confusing them.&quot;</p>
 <p>&quot;Any other tricks?&quot; → &quot;We exact-match 298 test posts with training. We use class weights so model doesn't ignore Neutral. We use label smoothing so model isn't overconfident.&quot;</p>
 <hr>
 <h2><strong>Done!</strong></h2>
