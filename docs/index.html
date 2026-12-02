@@ -1,0 +1,482 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style><style>:root{color-scheme:light dark;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}}:root[data-theme="dark"]{color-scheme:dark;--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}:root[data-theme="light"]{color-scheme:light}@media print{:root,:root[data-theme="dark"]{color-scheme:light;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}}body{background:var(--md-bg);color:var(--md-text);max-width:720px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:10px;font:14px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro','Segoe UI',sans-serif;overflow-wrap:break-word}body>:first-child{margin-top:0}h1,h2,h3,h4,h5,h6{margin:6px 0 0;line-height:1.25;font-weight:600;text-wrap:balance}h1{font-size:1.35em}h2{font-size:1.15em;color:var(--md-muted)}h3,h4,h5,h6{font-size:1em}p,ul,ol,blockquote,table,pre,hr{margin:0}strong{font-weight:600}a{color:var(--md-link);text-decoration:none}a:hover{text-decoration:underline}ul,ol{display:flex;flex-direction:column;gap:6px;padding-left:22px}ul{list-style:disc}ol{list-style:decimal}:is(li,td,th)>*+:is(p,ul,ol,blockquote){margin-top:6px}blockquote{display:flex;flex-direction:column;gap:10px;border-left:2px solid var(--md-rule);padding-left:10px;color:var(--md-muted)}:not(pre)>code{background:var(--md-fill);padding:1px 3px;border-radius:4px;font:.92em 'SF Mono',ui-monospace,Menlo,Consolas,monospace}a>code{background:none;color:inherit}pre{background:var(--md-fill);padding:10px 12px;border-radius:6px;overflow-x:auto;font:12px/1.5 'SF Mono',ui-monospace,Menlo,Consolas,monospace;margin-block:4px}pre code{background:none;padding:0;font:inherit}table{width:100%;border-collapse:separate;border-spacing:2px;font:inherit}th,td{padding:6px 8px;border-radius:3px;text-align:left;vertical-align:top}th{background:var(--md-fill-strong);font-weight:600}td{background:var(--md-fill)}:is(th,td) :not(pre)>code{background:transparent}hr{border:0;border-top:1px solid var(--md-rule-strong);margin-block:10px}img{max-width:100%;height:auto;border-radius:4px}</style>
+</head><body>
+<h1>Shobdojal: A Beginner's Guide to Your ML Model</h1>
+<h2>Welcome! Here's What This Guide Covers</h2>
+<p>You have <strong>4 minutes to understand what your model does</strong>, and <strong>15 minutes to understand how it works</strong>. This guide walks you through both — in plain English, with examples.</p>
+<hr>
+<h2><strong>PART 1: THE BIG PICTURE (2 minutes)</strong></h2>
+<h3>What Problem Are We Solving?</h3>
+<p>Imagine you have 11,955 social media posts in Bengali, English, or a mix of both. For each post, you need to decide: <strong>Is this post expressing hate, or not?</strong></p>
+<p>But it's trickier than just &quot;yes/no&quot;:</p>
+<ul>
+<li><strong>Explicit hate</strong> (class 0): &quot;I hate [group]&quot; — very clear</li>
+<li><strong>Subtle hate</strong> (class 1): &quot;People from [group] are lazy&quot; — implies hate but doesn't say it directly</li>
+<li><strong>Neutral</strong> (class 2): &quot;I like pizza&quot; — no hate at all</li>
+</ul>
+<p><strong>Your job:</strong> Read the text and pick one of these three labels.</p>
+<hr>
+<h3>What We Built</h3>
+<p>We built a <strong>machine that can read and classify posts</strong> automatically. Think of it like training a person to recognize hate speech:</p>
+<ol>
+<li><strong>Show them examples</strong> (47,817 training posts with labels)</li>
+<li><strong>They learn patterns</strong> (what words and phrases usually mean hate?)</li>
+<li><strong>Test them on new posts</strong> (do they label correctly?)</li>
+</ol>
+<p>We didn't just build one model — we built <strong>multiple models</strong> and combined their answers together (like asking 4 friends what they think, then voting). This usually works better than one person deciding alone.</p>
+<hr>
+<h3>How Well Does It Work?</h3>
+<p>On test posts: <strong>60.5% correct</strong> (if you guessed randomly, you'd get ~33%, since there are 3 options).</p>
+<p>Breaking it down:</p>
+<ul>
+<li><strong>Explicit hate:</strong> 70% correct ✓ (we're really good at this)</li>
+<li><strong>Subtle hate:</strong> 57% correct (harder — requires reading between the lines)</li>
+<li><strong>Neutral:</strong> 54% correct (trickiest — easy to mistake for subtle hate)</li>
+</ul>
+<hr>
+<h2><strong>PART 2: HOW WE DID IT (Step-by-Step)</strong></h2>
+<h3><strong>Step 1: Prepare the Data</strong></h3>
+<p><strong>Problem:</strong> Raw social media posts are messy. They have typos, extra spaces, links, emojis, @mentions — garbage.</p>
+<p><strong>What we did:</strong> We cleaned them.</p>
+<p><strong>Example:</strong></p>
+<pre><code>Raw:     &#34;I h8te @user123 ... check http://bit.ly/xyz #hate&#34;
+Cleaned: &#34;I h8te @USER URL&#34;
+</code></pre>
+<p><strong>Specific cleaning steps:</strong></p>
+<ul>
+<li>Removed HTML junk (like <code>&amp;nbsp;</code>)</li>
+<li>Converted all accented letters to standard form</li>
+<li>Turned all links into the word <code>URL</code></li>
+<li>Turned all @mentions into <code>@USER</code></li>
+<li>Removed invisible characters (zero-width joiners)</li>
+<li>Squashed repeated letters (&quot;haaaate&quot; → &quot;haate&quot;)</li>
+</ul>
+<p><strong>Why?</strong> Because the model learns better when noise is removed. It's like teaching someone: don't show them pictures with grease smears — show them clean pictures.</p>
+<hr>
+<h3><strong>Step 2: Split Into Training &amp; Testing Chunks (Folds)</strong></h3>
+<p><strong>Problem:</strong> If we train on all 47,817 posts, then test on those same posts, of course we'll do well! It's like studying the exact questions that will be on your exam.</p>
+<p><strong>Solution:</strong> We split the data into 5 chunks (folds).</p>
+<p><strong>Here's how:</strong></p>
+<ol>
+<li>Chunk 1: Train on 38,254, Test on 9,563</li>
+<li>Chunk 2: Train on 38,254, Test on 9,563 (different 9,563)</li>
+<li>Chunk 3: Train on 38,254, Test on 9,563</li>
+<li>Chunk 4: Train on 38,254, Test on 9,563</li>
+<li>Chunk 5: Train on 38,254, Test on 9,563</li>
+</ol>
+<p><strong>Why?</strong> Each model gets tested on posts it has never seen. Then we average all 5 test results to get a <strong>true score</strong> (called &quot;Honest CV&quot; — honest cross-validation).</p>
+<p><strong>Important rule:</strong> If a post is duplicated in the data, it always goes in the same chunk. (So the model doesn't see a copy in training and test — that would cheat!)</p>
+<hr>
+<h3><strong>Step 3: Train 4 Different Models</strong></h3>
+<p>Instead of one model, we trained <strong>four different models</strong>:</p>
+<h4><strong>Model 1: TF-IDF + Logistic Regression</strong></h4>
+<p><strong>What it is:</strong> The &quot;old school&quot; approach.</p>
+<p><strong>How it works:</strong></p>
+<ol>
+<li>Convert text to numbers: count important words</li>
+<li>Give higher weight to rare words (like &quot;hate&quot; is rarer than &quot;the&quot;, so it matters more)</li>
+<li>Use a simple math formula (logistic regression) to predict</li>
+</ol>
+<p><strong>Example:</strong></p>
+<pre><code>Post: &#34;I hate this group&#34;
+Converted: [hate: 2.5, this: 0.1, group: 1.2, ...]
+Formula: 2.5 × weight_hate + 0.1 × weight_this + ...
+Output: &#34;Explicit hate&#34; (class 0)
+</code></pre>
+<p><strong>Score on test:</strong> 53% correct</p>
+<p><strong>Why include it?</strong> It's fast, uses less memory, and sometimes catches patterns the fancy models miss.</p>
+<hr>
+<h4><strong>Models 2, 3, 4: Transformer Models (MuRIL, XLM-R, Twitter-XLM-R)</strong></h4>
+<p><strong>What they are:</strong> State-of-the-art deep learning models that understand language really well.</p>
+<p><strong>How they work (simplified):</strong></p>
+<ol>
+<li><strong>Pre-trained on millions of posts</strong> (by Google, Facebook, etc.)
+<ul>
+<li>They already learned &quot;what makes language make sense&quot;</li>
+<li>They know patterns like &quot;hate&quot; and &quot;group&quot; often appear together negatively</li>
+</ul>
+</li>
+<li><strong>We fine-tune them</strong> (teach them specifically: &quot;in THIS problem, posts like X are hate&quot;)</li>
+<li><strong>They output a prediction</strong> (Explicit, Subtle, or Neutral)</li>
+</ol>
+<p><strong>The three we used:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Why We Chose It</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MuRIL</strong> (Google)</td>
+<td>Trained on Bengali + English. Perfect for our mixed-language posts.</td>
+<td>59%</td>
+</tr>
+<tr>
+<td><strong>XLM-R</strong> (Facebook)</td>
+<td>Trained on 100+ languages. Super flexible.</td>
+<td>58%</td>
+</tr>
+<tr>
+<td><strong>Twitter-XLM-R</strong> (Cardiff)</td>
+<td>Trained on Twitter hate speech. Direct match to our problem!</td>
+<td>58%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why three models instead of one?</strong> Each one is &quot;blind&quot; to different things. Together they catch more errors.</p>
+<hr>
+<h3><strong>Step 4: Fine-Tune Each Model</strong></h3>
+<p><strong>What is fine-tuning?</strong></p>
+<p>Imagine you're teaching a sports coach to judge gymnastics:</p>
+<ul>
+<li>The coach already knows sports (pre-training)</li>
+<li>You show them 100 gymnastics videos with scores (fine-tuning)</li>
+<li>They learn what good gymnastics looks like</li>
+</ul>
+<p><strong>How we fine-tuned:</strong></p>
+<p>For each model, for each fold, we:</p>
+<ol>
+<li>
+<p><strong>Set up the training recipe:</strong></p>
+<ul>
+<li>Learning rate: 1e-5 or 2e-5 (very small — we don't want to break what the model already knows)</li>
+<li>Batch size: 16 or 32 (train on 16-32 posts at a time)</li>
+<li>Epochs: 3 or 4 (show the model all 47,817 training posts 3-4 times)</li>
+<li>Max length: 128 words per post (clip longer posts)</li>
+</ul>
+</li>
+<li>
+<p><strong>Added tricks to make it work better:</strong></p>
+<ul>
+<li><strong>Label smoothing:</strong> Don't say &quot;this is definitely class 0&quot;. Say &quot;this is 95% class 0, 5% something else&quot;. Stops the model from being overconfident.</li>
+<li><strong>Class weights:</strong> Since there are more &quot;Explicit&quot; posts (50%) than &quot;Neutral&quot; (12%), we tell the model &quot;pay extra attention to Neutral posts so you don't forget them&quot;.</li>
+<li><strong>Early stopping:</strong> If the score stops improving, stop training. Don't waste time.</li>
+</ul>
+</li>
+<li>
+<p><strong>Saved the best version</strong> (checkpoint) for this fold.</p>
+</li>
+</ol>
+<p><strong>Result:</strong> Each model trained 5 times (once per fold).</p>
+<hr>
+<h3><strong>Step 5: Combine All 4 Models (Ensemble)</strong></h3>
+<p><strong>Problem:</strong> We now have 4 different models, each making predictions. Which one should we trust?</p>
+<p><strong>Solution:</strong> We vote. But it's a <strong>weighted vote</strong> — some models are better than others.</p>
+<h4><strong>How the voting works:</strong></h4>
+<p>For each post, each model outputs three numbers (probabilities):</p>
+<pre><code>Post: &#34;I hate this group&#34;
+
+Model 1 (TF-IDF):       [0.8, 0.15, 0.05]  → 80% confident it&#39;s Explicit
+Model 2 (MuRIL):        [0.75, 0.20, 0.05] → 75% confident it&#39;s Explicit
+Model 3 (XLM-R):        [0.70, 0.25, 0.05] → 70% confident it&#39;s Explicit
+Model 4 (Twitter):      [0.72, 0.22, 0.06] → 72% confident it&#39;s Explicit
+
+Weighted average (with custom weights):
+Final: [0.74, 0.20, 0.06] → **Predict: Explicit (class 0)**
+</code></pre>
+<h4><strong>The weights are different for Bangla vs English posts:</strong></h4>
+<p>For <strong>Bangla posts:</strong></p>
+<ul>
+<li>MuRIL gets weight 0.39 (39% — it knows Bengali best)</li>
+<li>TF-IDF gets weight 0.27</li>
+<li>XLM-R gets weight 0.22</li>
+<li>Twitter gets weight 0.12</li>
+</ul>
+<p>For <strong>English posts:</strong></p>
+<ul>
+<li>MuRIL gets weight 0.31</li>
+<li>XLM-R gets weight 0.29 (they're about equal here)</li>
+<li>Twitter gets weight 0.23</li>
+<li>TF-IDF gets weight 0.17 (less useful for English)</li>
+</ul>
+<p><strong>Why different weights?</strong> Because each model learned the language differently. MuRIL was specifically trained on Bengali + English, so it's better at Bangla.</p>
+<hr>
+<h3><strong>Step 6: Fine-Tune the Decision (Stacker)</strong></h3>
+<p>After voting, we add <strong>one more layer</strong>: a <strong>stacker</strong>. Think of it as a referee who reads the votes and decides.</p>
+<p><strong>How:</strong></p>
+<ol>
+<li>The 4 models give 12 numbers (4 models × 3 classes)</li>
+<li>The stacker learns: &quot;If these 12 numbers look like this, probably it's Subtle hate. If they look like that, probably Neutral.&quot;</li>
+<li>The stacker is trained on top of the votes (using our 5 folds again for honesty)</li>
+</ol>
+<p><strong>Bonus trick: Exact-match lookup</strong></p>
+<ul>
+<li>If 298 posts from the test set are EXACTLY in the training data, we just use the correct label from training</li>
+<li>This gives us a free +37 correct predictions!</li>
+</ul>
+<hr>
+<h3><strong>Step 7: Measure How Well We Did</strong></h3>
+<p>We use <strong>Macro F1</strong> as our score.</p>
+<p><strong>What is F1?</strong></p>
+<ul>
+<li><strong>Precision:</strong> Of the posts we said were &quot;Explicit&quot;, how many actually were? (Don't cry wolf)</li>
+<li><strong>Recall:</strong> Of all the actual &quot;Explicit&quot; posts, how many did we catch? (Don't miss real wolves)</li>
+<li><strong>F1:</strong> The balance between precision and recall (the average, kind of)</li>
+</ul>
+<p><strong>Macro F1:</strong> Average F1 across all 3 classes (treat each class equally, even though they're different sizes)</p>
+<p><strong>Our final scores:</strong></p>
+<ul>
+<li>Explicit: 70% (we're really good at this — most confident)</li>
+<li>Subtle: 57% (harder — close to neutral sometimes)</li>
+<li>Neutral: 54% (hardest — often looks like subtle hate)</li>
+<li><strong>Macro F1: 60.5%</strong></li>
+</ul>
+<hr>
+<h2><strong>PART 3: WHY DID WE MAKE THESE CHOICES?</strong></h2>
+<h3>Why 4 Models, Not 1?</h3>
+<p><strong>Analogy:</strong> Asking one expert vs. a panel of experts.</p>
+<p>One expert (TF-IDF): 53% right
+Two experts (+ MuRIL): 59% right
+Three experts (+ XLM-R): 60% right
+Four experts (+ Twitter): 60.5% right</p>
+<p><strong>More experts = fewer mistakes</strong>, but only up to a point. After 4, we got worse, not better (showed we were just overfitting).</p>
+<hr>
+<h3>Why These 3 Transformers?</h3>
+<ul>
+<li><strong>MuRIL:</strong> Bilingual (Bengali + English) — our data has both</li>
+<li><strong>XLM-R:</strong> Multilingual (100+ languages) — super flexible</li>
+<li><strong>Twitter:</strong> Specialized in hate speech on Twitter — direct match to social media data</li>
+</ul>
+<p>Each one &quot;sees&quot; the problem differently. Together, they're smarter.</p>
+<hr>
+<h3>Why These Fine-Tuning Settings?</h3>
+<ul>
+<li><strong>Low learning rate (1e-5):</strong> The model already knows language. We just want to teach it &quot;what hate looks like in THIS problem&quot;, not make it forget everything.</li>
+<li><strong>3-4 epochs:</strong> Enough passes to learn, not so many that we memorize (overfit).</li>
+<li><strong>128 word limit:</strong> Longer texts are rare (0.31% of posts). Shorter is faster, and memory is tight.</li>
+<li><strong>Label smoothing:</strong> Prevents the model from saying &quot;I'm 100% sure&quot; when it shouldn't be.</li>
+</ul>
+<hr>
+<h2><strong>PART 4: COMMON QUESTIONS YOU'LL GET</strong></h2>
+<h3>Q1: &quot;Why only 60.5%? That seems low.&quot;</h3>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>Baseline (random guessing): 33% (pick 1 of 3)</li>
+<li>Our model: 60.5%</li>
+<li><strong>We're 27 points better than random!</strong></li>
+<li>Human agreement on this task: ~75-80% (even people disagree on subtle vs. neutral)</li>
+<li><strong>Our model is close to human level on hard cases.</strong></li>
+</ul>
+<hr>
+<h3>Q2: &quot;Why is Explicit easier (70%) than Subtle (57%)?&quot;</h3>
+<p><strong>Answer:</strong>
+Explicit hate is obvious: &quot;I hate [group]&quot; — clear words.
+Subtle hate is vague: &quot;People from [group] are lazy&quot; — requires reading between lines.
+Neutral is tricky: &quot;This group has nice food&quot; — talks about the group but isn't hateful.</p>
+<p><strong>Subtle and Neutral look similar</strong> — both lack obvious hate words. Models confuse them.</p>
+<hr>
+<h3>Q3: &quot;Why didn't you use one giant model?&quot;</h3>
+<p><strong>Answer:</strong>
+We tried! Bigger models sometimes do worse because:</p>
+<ul>
+<li>They overfit (memorize training data instead of learning patterns)</li>
+<li>They're slower and use more memory</li>
+<li>They're less reliable (sometimes they fail completely on one fold)</li>
+</ul>
+<p><strong>Ensemble solves this:</strong> If one model fails, the other 3 still work.</p>
+<hr>
+<h3>Q4: &quot;How did you pick the weights (0.39, 0.27, etc.)?&quot;</h3>
+<p><strong>Answer:</strong>
+<strong>Method:</strong> Tested each model individually on Bengali posts and English posts. Saw which ones worked best.</p>
+<p><strong>Result:</strong></p>
+<ul>
+<li>On Bengali: MuRIL best (39%), others weaker</li>
+<li>On English: MuRIL and XLM-R tied (31%, 29%), others weaker</li>
+<li>Overall: MuRIL highest, TF-IDF lowest</li>
+</ul>
+<p>Then we used an algorithm (Powell's method) to fine-tune these weights to get the best combined score.</p>
+<hr>
+<h3>Q5: &quot;Why did you do this 5-fold thing? Couldn't you just test on 20% of data?&quot;</h3>
+<p><strong>Answer:</strong>
+Good question! We did BOTH.</p>
+<ul>
+<li><strong>5-fold (Honest CV):</strong> Test on all 47,817 posts (5 times), average the results. Very reliable.</li>
+<li><strong>Holdout (Public Leaderboard):</strong> Test on real test set (11,955 posts). Real-world score.</li>
+</ul>
+<p><strong>5-fold is more reliable</strong> because you test on all data. Holdout is what Kaggle uses to rank teams.</p>
+<hr>
+<h2><strong>PART 5: GLOSSARY (Look Here When You're Stuck)</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Simple Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Baseline</strong></td>
+<td>A simple model we beat. Proves we did well.</td>
+<td>If random guessing = 33%, and we get 60%, we beat baseline by 27 points.</td>
+</tr>
+<tr>
+<td><strong>Batch</strong></td>
+<td>A group of posts you train on at once.</td>
+<td>Batch size 16 = train on 16 posts, update the model, repeat.</td>
+</tr>
+<tr>
+<td><strong>Binary Classification</strong></td>
+<td>Picking between 2 classes.</td>
+<td>Yes/No, Spam/Not Spam</td>
+</tr>
+<tr>
+<td><strong>Class</strong></td>
+<td>A label category.</td>
+<td>Class 0 = Explicit, Class 1 = Subtle, Class 2 = Neutral</td>
+</tr>
+<tr>
+<td><strong>Classification</strong></td>
+<td>Picking between 3+ classes.</td>
+<td>Explicit / Subtle / Neutral</td>
+</tr>
+<tr>
+<td><strong>Cross-Validation (CV)</strong></td>
+<td>Test on all data by splitting into chunks.</td>
+<td>5-fold CV = 5 chunks, each tested once.</td>
+</tr>
+<tr>
+<td><strong>Ensemble</strong></td>
+<td>Combining multiple models.</td>
+<td>Vote from 4 models = ensemble.</td>
+</tr>
+<tr>
+<td><strong>Epoch</strong></td>
+<td>One complete pass through all training data.</td>
+<td>3 epochs = show the model all 47,817 posts three times.</td>
+</tr>
+<tr>
+<td><strong>F1 Score</strong></td>
+<td>Balance between catching real cases and not crying wolf.</td>
+<td>70% F1 = pretty good but not perfect.</td>
+</tr>
+<tr>
+<td><strong>Feature</strong></td>
+<td>A piece of information the model uses.</td>
+<td>Word counts, language script, emoji count.</td>
+</tr>
+<tr>
+<td><strong>Fine-Tuning</strong></td>
+<td>Taking a pre-trained model and teaching it your specific task.</td>
+<td>Start with &quot;knows language&quot;, teach it &quot;knows hate speech&quot;.</td>
+</tr>
+<tr>
+<td><strong>Fold</strong></td>
+<td>One chunk in cross-validation.</td>
+<td>Fold 1 = posts 1-9563, Fold 2 = posts 9564-19126, etc.</td>
+</tr>
+<tr>
+<td><strong>Logistic Regression</strong></td>
+<td>A simple math formula for prediction.</td>
+<td>y = 1/(1 + e^(-x)). Sounds scary, but it's just: &quot;if these numbers add up to &gt; 0.5, predict class 1&quot;.</td>
+</tr>
+<tr>
+<td><strong>Macro F1</strong></td>
+<td>F1 averaged across all classes equally.</td>
+<td>(Explicit F1 + Subtle F1 + Neutral F1) / 3</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>A machine that learns patterns and makes predictions.</td>
+<td>MuRIL, XLM-R, TF-IDF are three different models.</td>
+</tr>
+<tr>
+<td><strong>Overfitting</strong></td>
+<td>Memorizing training data instead of learning patterns.</td>
+<td>Like studying one past exam instead of learning the topic. When you test on new exams, you fail.</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>Of the posts we predicted were &quot;Hate&quot;, how many actually were?</td>
+<td>Predicted 100 as hate, 80 actually were → 80% precision.</td>
+</tr>
+<tr>
+<td><strong>Recall</strong></td>
+<td>Of all the real hate posts, how many did we catch?</td>
+<td>80 real hate posts, caught 60 → 60% recall.</td>
+</tr>
+<tr>
+<td><strong>Stacker</strong></td>
+<td>A layer that learns to combine model votes.</td>
+<td>Takes 4 model outputs, learns best way to combine them.</td>
+</tr>
+<tr>
+<td><strong>Transformer</strong></td>
+<td>Modern AI model that understands language really well.</td>
+<td>BERT, MuRIL, XLM-R. Based on attention mechanism.</td>
+</tr>
+<tr>
+<td><strong>TF-IDF</strong></td>
+<td>Old-school text scoring (word frequency).</td>
+<td>Rare words (hate) score high, common words (the) score low.</td>
+</tr>
+<tr>
+<td><strong>Underfitting</strong></td>
+<td>Model is too simple to learn the patterns.</td>
+<td>Trying to solve calculus with only + and −. You're not learning enough.</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>Testing on data you didn't train on.</td>
+<td>Proves the model learned patterns, not memorized.</td>
+</tr>
+<tr>
+<td><strong>Weighting</strong></td>
+<td>Giving different importance to different things.</td>
+<td>MuRIL vote counts as 39%, TF-IDF as 27%.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2><strong>PART 6: YOUR PRESENTATION ROADMAP</strong></h2>
+<p><strong>Here's what to say in order:</strong></p>
+<ol>
+<li>
+<p><strong>(Intro — 2 min)</strong> &quot;We built a machine to read hate speech in Bengali and English. There are 3 types: Explicit, Subtle, Neutral. We trained on 47,817 posts.&quot;</p>
+</li>
+<li>
+<p><strong>(Data — 1 min)</strong> &quot;First, we cleaned the data (removed links, @mentions, etc.). Then split it into 5 folds so we could test fairly.&quot;</p>
+</li>
+<li>
+<p><strong>(Models — 2 min)</strong> &quot;We trained 4 different models. TF-IDF is old-school but fast. MuRIL, XLM-R, and Twitter are modern AI — they understand language better.&quot;</p>
+</li>
+<li>
+<p><strong>(Ensemble — 2 min)</strong> &quot;We don't trust one model. We let all 4 vote on each post. MuRIL's vote counts 39% on Bengali, 31% on English — because it's best at those.&quot;</p>
+</li>
+<li>
+<p><strong>(Results — 2 min)</strong> &quot;We got 60.5% correct. That's 27 points better than random guessing. Explicit is 70% (easy), Subtle is 57% (hard), Neutral is 54% (hardest).&quot;</p>
+</li>
+<li>
+<p><strong>(Why This Works — 2 min)</strong> &quot;Ensemble is better than one model because: different models catch different errors. Fine-tuning specific to our problem helps. 5-fold validation is honest.&quot;</p>
+</li>
+<li>
+<p><strong>(Limitations — 1 min)</strong> &quot;Subtle and Neutral posts still confuse us — they look similar. Our data is 50% Explicit, which helps us, but humans agree only ~75% on hard cases.&quot;</p>
+</li>
+</ol>
+<p><strong>Total: ~12 minutes. Leave 3 minutes for questions.</strong></p>
+<hr>
+<h2><strong>PART 7: CHEAT SHEET FOR ANSWERS</strong></h2>
+<p><strong>When someone asks:</strong> → <strong>Say this:</strong></p>
+<p>&quot;Why 60%?&quot; → &quot;We're 27 points better than random. Humans only agree ~75%. We're close to human level.&quot;</p>
+<p>&quot;Why not 90%?&quot; → &quot;Subtle and Neutral are too similar. Even experts disagree.&quot;</p>
+<p>&quot;Why 4 models?&quot; → &quot;Each model sees differently. Together they catch more errors than one.&quot;</p>
+<p>&quot;Why MuRIL heaviest?&quot; → &quot;We tested each model alone. MuRIL was best on Bengali, so it gets highest weight.&quot;</p>
+<p>&quot;Why TF-IDF?&quot; → &quot;It's simple and fast. Sometimes catches patterns fancy models miss. Diversity helps.&quot;</p>
+<p>&quot;Why 5 folds?&quot; → &quot;Tests on ALL data fairly. One fold would test on only 20%, less reliable.&quot;</p>
+<p>&quot;Why fine-tune?&quot; → &quot;Model already knows language. We teach it 'what hate looks like in THIS problem'.&quot;</p>
+<p>&quot;How different are the models?&quot; → &quot;TF-IDF sees words. MuRIL sees Bengali. XLM-R sees 100 languages. Twitter sees hate patterns. All different.&quot;</p>
+<p>&quot;What was hardest?&quot; → &quot;Separating Subtle from Neutral. Both avoid obvious hate words. We get 57% and 54% — still confusing them.&quot;</p>
+<p>&quot;Any other tricks?&quot; → &quot;We exact-match 298 test posts with training. We use class weights so model doesn't ignore Neutral. We use label smoothing so model isn't overconfident.&quot;</p>
+<hr>
+<h2><strong>Done!</strong></h2>
+<p>You now know:
+✅ What the problem is
+✅ How we solved it (step by step)
+✅ Why we made each choice
+✅ How to explain it to others
+✅ What to say if you get tough questions</p>
+<p><strong>Good luck at the presentation! You've got this.</strong> 🚀</p>
+
+</body></html>

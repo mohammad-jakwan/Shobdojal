@@ -1,0 +1,34 @@
+# Shobdojal - HerWILL x UAP Datathon (harmful content classification)
+#
+# Install with:  pip install -r requirements.txt
+#
+# Minimum versions only. The notebook was run on Kaggle (Python 3.12, Tesla T4)
+# with Kaggle's preinstalled libraries, and exact versions were not recorded.
+# The CPU stages (tfidf, ensemble) were also checked on Python 3.12 with
+# numpy 2.4, pandas 3.0, scipy 1.17, scikit-learn 1.8 and matplotlib 3.10.
+#
+# Kaggle and Colab already have everything below installed; nothing to do there.
+
+# --- needed by every stage (tfidf + ensemble) ---
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+
+# --- needed only by the "transformers" stage (GPU) ---
+# On a local machine install the torch build that matches your CUDA version
+# from https://pytorch.org/get-started/locally/ if the plain wheel below is not right.
+torch>=2.1
+transformers>=4.40
+sentencepiece>=0.1.99
+protobuf>=3.20
+
+# --- to run the notebook ---
+ipykernel
+notebook
+
+# --- optional: BanglaBERT text normaliser (only for the "banglabert" model) ---
+# The notebook installs this by itself the first time "banglabert" is trained.
+# Uncomment to install it up front (needs internet access to GitHub):
+# git+https://github.com/csebuetnlp/normalizer
