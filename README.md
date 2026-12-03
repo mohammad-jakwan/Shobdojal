@@ -4,7 +4,7 @@
 
 Harmful-content detection for Bangla, English and Banglish social media posts. Each post is classified as **Explicitly Harmful**, **Subtly Harmful** or **Neutral**, and entries are scored by macro F1. Built for the Research Expo 2.0 inter-university datathon (HerWILL × UAP, finale on 4 October 2026).
 
-**Team (Brac University):** [Homaira Zaman Roshni](https://github.com/homaira249) (team lead), [Mohammad Jakwan](https://github.com/mohammad-jakwan) and Ashiqul Haq
+**Team (Brac University):** [Homaira Zaman Roshni](https://github.com/homaira249), [Mohammad Jakwan](https://github.com/mohammad-jakwan) and Ashiqul Haq
 
 ## Results
 
